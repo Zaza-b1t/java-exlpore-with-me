@@ -8,8 +8,8 @@ import ru.practicum.stats.model.EndpointHit;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface EndpointHitMapper {
-    EndpointHitDto toDto (EndpointHit endpointHit);
+    EndpointHitDto toDto(EndpointHit endpointHit);
 
     @Mapping(target = "id", ignore = true)
-    EndpointHit toEndpointHit (EndpointHitDto endpointHitDto);
+    EndpointHit toEndpointHit(EndpointHitDto endpointHitDto);
 }
