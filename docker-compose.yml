@@ -20,3 +20,8 @@ services:
       - "9090:9090"
     depends_on:
       - stats-db
+
+  ewm-service:
+    image: eclipse-temurin:21-jre
+    container_name: ewm-service
+    command: ["sh", "-c", "while true; do sleep 3600; done"]
