@@ -22,6 +22,14 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 	</properties>
 
+	<modules>
+		<module>stats-dto</module>
+		<module>stats-client</module>
+		<module>stats-service</module>
+		<module>main-service</module>
+	</modules>
+
+
 	<build>
 		<pluginManagement>
 			<plugins>

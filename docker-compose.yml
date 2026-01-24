@@ -1,14 +1,27 @@
 services:
-  stats-server:
-    ports:
-      - "9090:9090"
-
   stats-db:
     image: postgres:16.1
+    container_name: ewm-stats-db
+    environment:
+      POSTGRES_DB: stats
+      POSTGRES_USER: stats
+      POSTGRES_PASSWORD: stats
+    ports:
+      - "5433:5432"
+
+  stats-server:
+    build: ./stats-service
+    container_name: ewm-stats-server
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://stats-db:5432/stats
+      SPRING_DATASOURCE_USERNAME: stats
+      SPRING_DATASOURCE_PASSWORD: stats
+    ports:
+      - "9090:9090"
+    depends_on:
+      - stats-db
 
   ewm-service:
-    ports:
-      - "8080:8080"
-
-  ewm-db:
-    image: postgres:16.1
+    image: eclipse-temurin:21-jre
+    container_name: ewm-service
+    command: ["sh", "-c", "while true; do sleep 3600; done"]
